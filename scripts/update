@@ -117,7 +117,7 @@ fi
 
 if [[ -n "$STASH" ]]; then
   echo "📂 Applying stashed changes..."
-  if ! git stash apply --index "$STASH"; then
+  if ! git stash apply --index "$STASH" && ! git stash apply "$STASH"; then
     resolve_conflicts
   fi
   # Drop only the stash we created, and only after a successful apply.
