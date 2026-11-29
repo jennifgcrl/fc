@@ -73,7 +73,6 @@
       "hammerspoon"
       "iina"
       "ledger-wallet"
-      "notion"
       "notion-calendar"
       "obsidian"
       "proton-mail"
