@@ -10,6 +10,7 @@
     ../../profiles/nixos
     ../../profiles/nixos/secureboot.nix
     ../../profiles/nixos/nvidia.nix
+    ../../profiles/nixos/nvidia-p2p.nix
     ../../profiles/nixos/gpu-unlock.nix
     ../../profiles/nixos/graphical.nix
     ../../profiles/home
