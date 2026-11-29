@@ -47,25 +47,6 @@
   boot.extraModulePackages = [ config.boot.kernelPackages.ddcci-driver ];
   boot.kernelModules = [ "ddcci-backlight" ];
 
-  services.udev.extraRules = ''
-    SUBSYSTEM=="i2c-dev", ACTION=="add", ATTR{name}=="NVIDIA i2c adapter*", TAG+="systemd", ENV{SYSTEMD_WANTS}+="ddcci@%k.service"
-  '';
-
-  systemd.services."ddcci@" = {
-    scriptArgs = "%i";
-    script = ''
-      bus=''${1#i2c-}
-      for _ in 1 2 3 4 5; do
-        if ${pkgs.ddcutil}/bin/ddcutil getvcp 10 -b "$bus"; then
-          echo ddcci 0x37 > "/sys/bus/i2c/devices/$1/new_device"
-          exit 0
-        fi
-        sleep 2
-      done
-    '';
-    serviceConfig.Type = "oneshot";
-  };
-
   hardware.graphics = {
     enable = true;
     enable32Bit = true;
