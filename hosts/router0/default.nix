@@ -16,6 +16,15 @@
 
   services.printing.enable = true;
 
+  # Track main on GitHub; flake.lock is bumped there by .github/workflows/update.yaml.
+  # No automatic reboots: new kernels take effect on the next manual reboot.
+  system.autoUpgrade = {
+    enable = true;
+    flake = "github:jennifgcrl/fc#router0";
+    dates = "04:40";
+    persistent = true;
+  };
+
   networking.bridges = {
     br0 = {
       interfaces = [
