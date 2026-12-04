@@ -124,6 +124,7 @@ in
       "microsoft-teams"
       "steam"
       "getoutline"
+      "google-gemini"
     ]
     ++ selfUpdatingCasks;
   };
