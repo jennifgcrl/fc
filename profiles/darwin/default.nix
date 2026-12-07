@@ -72,7 +72,6 @@
       "google-drive"
       "hammerspoon"
       "iina"
-      "ledger-wallet"
       "notion-calendar"
       "obsidian"
       "proton-mail"
