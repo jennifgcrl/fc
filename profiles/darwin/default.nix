@@ -35,6 +35,7 @@
         path add /opt/homebrew/bin
         path add /Library/TeX/texbin
         path add /opt/homebrew/share/google-cloud-sdk/bin
+        if ($env.REX_BIN_DIR? | is-not-empty) { path add $env.REX_BIN_DIR }
       '';
     };
   };
