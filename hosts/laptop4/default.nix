@@ -118,7 +118,7 @@ in
     ];
     onActivation.extraEnv.HOMEBREW_BUNDLE_CASK_SKIP = lib.concatStringsSep " " selfUpdatingCasks;
     casks = [
-      "gcloud-cli"
+      # "gcloud-cli"
       "lm-studio"
       "lm-studio-bionic"
       "microsoft-teams"
