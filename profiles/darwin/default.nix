@@ -30,11 +30,8 @@
         SSH_AUTH_SOCK = "/Users/jennifer/Library/Containers/com.maxgoedjen.Secretive.SecretAgent/Data/socket.ssh";
       };
       extraConfig = lib.mkOrder 501 ''
-        path add ~/.lmstudio/bin
-        path add ~/.cache/.bun/bin
         path add /opt/homebrew/bin
-        path add /Library/TeX/texbin
-        path add /opt/homebrew/share/google-cloud-sdk/bin
+        # path add /opt/homebrew/share/google-cloud-sdk/bin
         if ($env.REX_BIN_DIR? | is-not-empty) { path add $env.REX_BIN_DIR }
       '';
     };
@@ -53,7 +50,6 @@
       "Microsoft Excel" = 462058435;
       "Microsoft Word" = 462054704;
       "Synctrain" = 6553985316;
-      "WhatsApp" = 310633997;
       "Xcode" = 497799835;
       "Trace" = 6768724888;
     };
