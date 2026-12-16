@@ -46,10 +46,9 @@
   homebrew = {
     enable = true;
     user = "jennifer";
-    # Upgrade Homebrew separately; activation should not delete app preferences.
-    onActivation.autoUpdate = false;
-    onActivation.upgrade = false;
-    onActivation.cleanup = "uninstall";
+    onActivation.autoUpdate = true;
+    onActivation.upgrade = true;
+    onActivation.cleanup = "zap";
     masApps = {
       "Microsoft Excel" = 462058435;
       "Microsoft Word" = 462054704;
@@ -64,13 +63,13 @@
     casks = [
       "alfred"
       "antigravity"
-      "antigravity-cli"
       "bitwarden"
       "chatgpt"
       "claude"
       "discord"
       "google-chrome"
       "google-drive"
+      "google-gemini"
       "hammerspoon"
       "iina"
       "notion-calendar"
