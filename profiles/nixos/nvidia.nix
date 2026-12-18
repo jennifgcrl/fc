@@ -34,7 +34,7 @@
   services.lact.enable = true;
 
   environment.systemPackages = with pkgs; [
-    nvtopPackages.nvidia
+    nvtop
 
     nvidia-container-toolkit
 
