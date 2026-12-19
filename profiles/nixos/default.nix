@@ -7,6 +7,7 @@
 {
   imports = [
     ../common
+    ./fast.nix
     home-manager.nixosModules.home-manager
   ];
 
@@ -28,9 +29,6 @@
 
   # default is \infty??? insanity
   boot.loader.systemd-boot.configurationLimit = 8;
-
-  #boot.kernelPackages = lib.mkOverride 1001 pkgs.linuxPackages_latest;
-  boot.kernelPackages = pkgs.linuxPackages;
 
   # TODO: review these
   security.pam.loginLimits = [
@@ -77,7 +75,6 @@
       done
     '';
   };
-  services.eternal-terminal.enable = true;
   virtualisation.podman.enable = true;
   boot.binfmt.emulatedSystems = [
     "aarch64-linux"

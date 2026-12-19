@@ -1,8 +1,12 @@
 name: "Update lock file"
 on:
   schedule:
-    - cron: "43 21 */4 * *"
+    - cron: "43 21 * * *"
   workflow_dispatch:
+    inputs:
+      lag_days:
+        description: "Hold inputs other than nixpkgs-fast this many days behind upstream"
+        default: "7"
 jobs:
   update:
     runs-on: ubuntu-24.04
@@ -29,11 +33,14 @@ jobs:
           git config user.email 'noreply@github.com'
 
       - name: Update lock file
+        env:
+          LAG_DAYS: ${{ inputs.lag_days || '7' }}
         run: |
-          until="$(date -u -d '7 days ago' +%Y-%m-%dT%H:%M:%SZ)"
+          until="$(date -u -d "${LAG_DAYS} days ago" +%Y-%m-%dT%H:%M:%SZ)"
           overrides=()
 
           for name in $(jq -r '.nodes.root.inputs | values[]' flake.lock); do
+            [[ "$name" == "nixpkgs-fast" ]] && continue
             type="$(jq -r ".nodes[\"$name\"].original.type" flake.lock)"
             [[ "$type" == "github" ]] || continue
 

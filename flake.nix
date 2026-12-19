@@ -3,6 +3,7 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    nixpkgs-fast.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     nix-darwin.url = "github:nix-darwin/nix-darwin";
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
@@ -18,6 +19,7 @@
     {
       self,
       nixpkgs,
+      nixpkgs-fast,
       nix-darwin,
       home-manager,
       lanzaboote,
@@ -56,6 +58,7 @@
               hostName
               home-manager
               lanzaboote
+              nixpkgs-fast
               ;
           };
           modules = [
