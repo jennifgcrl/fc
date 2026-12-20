@@ -38,7 +38,7 @@
     script = ''
       bus=''${1#i2c-}
       for _ in 1 2 3 4 5; do
-        if ${pkgs.ddcutil}/bin/ddcutil getvcp 10 -b "$bus"; then
+        if ${pkgs.ddcutil}/bin/ddcutil --disable-dynamic-sleep getvcp 10 -b "$bus"; then
           echo ddcci 0x37 > "/sys/bus/i2c/devices/$1/new_device"
           exit 0
         fi
