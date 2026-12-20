@@ -111,35 +111,6 @@
   };
 
   home-manager.users.jennifer = { lib, ... }: {
-    xdg.configFile =
-      let
-        yaml = pkgs.formats.yaml { };
-      in
-      {
-        "espanso/config/default.yml".source = yaml.generate "default.yml" {
-          keyboard_layout = {
-            layout = "us";
-            variant = "dvorak";
-          };
-        };
-        "espanso/match/base.yml".source = yaml.generate "base.yml" {
-          matches = [
-            {
-              trigger = ":hello";
-              replace = "hello world";
-            }
-            {
-              trigger = "`e";
-              replace = "jennifer@jezh.me";
-            }
-            {
-              trigger = "`j";
-              replace = "jennifer";
-            }
-          ];
-        };
-      };
-
     xdg.portal = {
       enable = true;
       xdgOpenUsePortal = true;
