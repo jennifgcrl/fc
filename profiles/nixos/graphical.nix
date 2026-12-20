@@ -105,7 +105,41 @@
     enable = true;
   };
 
+  services.espanso = {
+    enable = true;
+    package = pkgs.espanso-wayland;
+  };
+
   home-manager.users.jennifer = { lib, ... }: {
+    xdg.configFile =
+      let
+        yaml = pkgs.formats.yaml { };
+      in
+      {
+        "espanso/config/default.yml".source = yaml.generate "default.yml" {
+          keyboard_layout = {
+            layout = "us";
+            variant = "dvorak";
+          };
+        };
+        "espanso/match/base.yml".source = yaml.generate "base.yml" {
+          matches = [
+            {
+              trigger = ":hello";
+              replace = "hello world";
+            }
+            {
+              trigger = "`e";
+              replace = "jennifer@jezh.me";
+            }
+            {
+              trigger = "`j";
+              replace = "jennifer";
+            }
+          ];
+        };
+      };
+
     xdg.portal = {
       enable = true;
       xdgOpenUsePortal = true;
@@ -200,32 +234,6 @@
         tray = "auto";
         settings.program_options = {
           password_cache = 30;
-        };
-      };
-      espanso = {
-        # maybe broken? https://github.com/NixOS/nixpkgs/pull/328890
-        enable = false;
-        configs = {
-          default = {
-            keyboard_layout = {
-              layout = "us";
-              variant = "dvorak";
-            };
-          };
-        };
-        matches = {
-          base = {
-            matches = [
-              {
-                trigger = "`e";
-                replace = "jennifer@jezh.me";
-              }
-              {
-                trigger = "`j";
-                replace = "jennifer";
-              }
-            ];
-          };
         };
       };
       gammastep = {
