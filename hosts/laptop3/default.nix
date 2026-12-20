@@ -22,8 +22,6 @@
     brews = [
     ];
     casks = [
-      "steam"
-      "tor-browser"
     ];
   };
 }
