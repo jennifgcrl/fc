@@ -77,7 +77,6 @@
       "secretive"
       "signal"
       "slack"
-      "standard-notes"
       "steermouse"
       "tailscale-app"
       "zed"
