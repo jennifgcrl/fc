@@ -19,33 +19,14 @@
           ouch
           curl
           gdu
-          doggo
           file
           mtr
           exiftool
           git-xet
 
-          # nix
-          nixfmt
-          nixd
-
-          # python
-          uv
-          ty
-
-          #misc langs
-          rustup
-          taplo
-
-          # node
-          nodejs
-          bun
-
           # clis
           awscli2
           kubectl
-          kubecolor
-          stern
         ]
         ++ lib.optionals (!pkgs.stdenv.hostPlatform.isDarwin) [
           google-cloud-sdk
@@ -111,40 +92,13 @@
             history.isolation = false;
           };
           shellAliases = {
-            kubectl = "kubecolor";
-            k = "kubecolor";
-
-            kg = "kubecolor get";
-            kgp = "kubecolor get po";
-            kgs = "kubecolor get sts";
-            kgd = "kubecolor get deployment";
-            kgn = "kubecolor get no";
-            kgnc = "kubecolor get nodeclaim";
-
-            kd = "kubecolor describe";
-            kdp = "kubecolor describe po";
-            kds = "kubecolor describe sts";
-            kdd = "kubecolor describe deployment";
-            kdn = "kubecolor describe no";
-            kdnc = "kubecolor describe nodeclaim";
-
-            kD = "kubecolor delete";
-            kDp = "kubecolor delete po";
-            kDs = "kubecolor delete sts";
-            kDd = "kubecolor delete deployment";
-            kDn = "kubecolor delete no";
-            kDnc = "kubecolor delete nodeclaim";
-
             gp = "git push";
-
             c = "claude";
-
             mkdir = "^mkdir";
           };
           plugins = with pkgs; [
             nushellPlugins.formats
             nushellPlugins.query
-            nushellPlugins.polars
           ];
           extraConfig = lib.mkOrder 500 ''
             $env.ENV_CONVERSIONS = $env.ENV_CONVERSIONS | merge {

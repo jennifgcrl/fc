@@ -21,10 +21,8 @@
   nix.channel.enable = false;
 
   environment.systemPackages = with pkgs; [
-    neovim
     ghostty.terminfo
     pciutils
-    sshfs
   ];
 
   # default is \infty??? insanity
@@ -96,12 +94,6 @@
         startGid = 100000;
         count = 65536;
       }
-    ];
-  };
-
-  programs.nix-ld = {
-    enable = true;
-    libraries = [
     ];
   };
 
