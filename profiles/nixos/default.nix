@@ -97,6 +97,8 @@
     ];
   };
 
+  programs.nix-ld.enable = true;
+
   services.syncthing = {
     enable = true;
     group = "users";
