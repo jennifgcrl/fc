@@ -58,7 +58,6 @@
       "mas"
     ];
     casks = [
-      "alfred"
       "antigravity"
       "bitwarden"
       "chatgpt"
