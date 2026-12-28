@@ -35,7 +35,6 @@ let
   # Note: skipped casks are never *installed* by brew bundle either, so on a
   # fresh machine install them once by hand with `brew install --cask <name>`.
   selfUpdatingCasks = [
-    "parallels"
   ];
 in
 {
