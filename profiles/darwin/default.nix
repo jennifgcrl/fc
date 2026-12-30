@@ -46,6 +46,9 @@
     onActivation.autoUpdate = true;
     onActivation.upgrade = true;
     onActivation.cleanup = "zap";
+    taps = [
+      "hammerspoon/tap"
+    ];
     masApps = {
       "Amphetamine" = 937984704;
       "Microsoft Excel" = 462058435;
@@ -66,7 +69,7 @@
       "google-chrome"
       "google-drive"
       "google-gemini"
-      "hammerspoon"
+      "hammerspoon/tap/hammerspoon2"
       "iina"
       "notion-calendar"
       "obsidian"
