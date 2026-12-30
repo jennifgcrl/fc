@@ -10,7 +10,7 @@ let
   };
 in
 {
-  boot.kernelPackages = pkgs.linuxPackagesFor fast.linux;
+  boot.kernelPackages = fast.linuxPackages;
   hardware.cpu.amd.microcodePackage = fast.microcode-amd;
   hardware.cpu.intel.microcodePackage = fast.microcode-intel;
   services.tailscale.package = fast.tailscale;
