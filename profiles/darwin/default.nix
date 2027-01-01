@@ -24,6 +24,11 @@
   nixpkgs.hostPlatform = "aarch64-darwin";
 
   home-manager.users.jennifer = {
+    xdg.configFile."Hammerspoon2" = {
+      source = ./hammerspoon2;
+      recursive = true;
+    };
+
     programs.nushell = {
       environmentVariables = {
         # SSH_SK_PROVIDER = "/usr/lib/ssh-keychain.dylib";
