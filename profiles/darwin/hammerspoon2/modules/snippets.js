@@ -1,7 +1,5 @@
 "use strict";
 
-// Typing prefix + keyword (e.g. ",ej") expands immediately, like Alfred did.
-
 const BUFFER_MAX = 64;
 
 // Keys that move the cursor or leave the current text: forget what was typed
